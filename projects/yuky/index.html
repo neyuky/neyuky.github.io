@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>yuky — Quản gia nhóm Messenger của Neyuky</title>
+  <meta name="description" content="Tải yuky cho Android ARM64. Tự cấu hình chatbot quản gia cho nhóm Messenger, thử lệnh trong app và xem hướng dẫn cài đặt.">
+  <link rel="canonical" href="https://neyukydey.cv/projects/yuky/">
+  <link rel="icon" href="assets/yuky.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="dau">
+  <a class="skip" href="#noi-dung">Đến nội dung</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="corner" viewBox="0 0 80 80">
+      <path d="M0 73V19H9V9H19V0H73 M5 58V24H24V5H58 M11 50Q10 26 31 31Q26 10 50 11 M15 15l5 5M31 31l8 8"/>
+      <path d="M0 0L9 3 3 9ZM41 41l8 3 2 7-7-2Z" fill="currentColor"/>
+      <circle cx="12" cy="38" r="2"/><circle cx="38" cy="12" r="2"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#dau"><img src="assets/yuky.webp" width="38" height="38" alt="">yuky</a>
+      <nav aria-label="Trong trang">
+        <a href="#tinh-nang">Sổ trực</a>
+        <a href="#cach-hoat-dong">Cách hoạt động</a>
+        <a href="#giao-dien">Giao diện</a>
+        <a href="#trang-thai" class="pause"><svg aria-hidden="true"><use href="#pause"/></svg>Bot cá nhân tạm nghỉ</a>
+      </nav>
+      <div class="tools">
+        <a class="portfolio" href="../../index.html">Neyuky <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="download-nav" href="#cai-dat">Tải APK <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+        <button id="theme" type="button" hidden aria-label="Chế độ tối" aria-pressed="false" title="Bật chế độ tối">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A9 9 0 0 1 9.8 3.4 9 9 0 1 0 20.6 14.2Z" fill="currentColor" stroke="none"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="noi-dung">
+    <section class="counter" aria-labelledby="heading">
+      <div class="felt">
+        <div class="frame" aria-hidden="true">
+          <svg><use href="#corner"/></svg><svg><use href="#corner"/></svg>
+          <svg><use href="#corner"/></svg><svg><use href="#corner"/></svg>
+        </div>
+        <div class="intro">
+          <div class="crest" aria-hidden="true"><svg viewBox="0 0 50 30"><path d="M2 7q8 0 10 6Q20 8 25 15Q30 8 38 13Q40 7 48 7L45 23Q40 23 37 18Q29 23 25 17Q21 23 13 18Q10 23 5 23Z" fill="currentColor"/><path d="M7 10l4 5-3 4m35-9-4 5 3 4M19 12v7m12-7v7" stroke="#294338"/><rect x="21" y="11" width="8" height="9" rx="2" fill="currentColor"/></svg></div>
+          <h1 id="heading">Quầy trực của <em>yuky</em></h1>
+          <p>Chatbot cho nhóm Messenger. <span>Gõ <code>yuky</code> hoặc <code>/ai</code> để gọi quản gia.</span></p>
+        </div>
+        <div class="objects">
+          <a class="prop book" href="#tinh-nang"><span class="item"></span><span class="caption">Sổ trực</span></a>
+          <a class="prop photo" aria-haspopup="dialog" href="#doc-anh" data-sample="photo"><span class="item"></span><span class="caption">Đọc ảnh</span></a>
+          <a class="prop bell" aria-haspopup="dialog" href="#hoi-thoai" data-sample="bell"><span class="item"></span><span class="caption">Gõ chuông</span></a>
+          <a class="prop phone" href="#giao-dien"><span class="item"><img src="assets/tinh-nang.webp" alt=""></span><span class="caption">Xem app</span></a>
+          <a class="prop letter" href="#trang-thai"><span class="item"></span><span class="caption">Thư báo nghỉ</span></a>
+        </div>
+        <p class="hint">Chạm từng món đồ để khám phá</p>
+      </div>
+    </section>
+    <section class="install wrap" id="cai-dat" aria-labelledby="install-title">
+      <div>
+        <p class="label">Bản tự cấu hình · v1.0.1</p>
+        <h2 id="install-title">Mang yuky về nhóm của bạn</h2>
+        <p>Bạn tự vận hành bot trên điện thoại của mình. APK không kèm tài khoản Messenger hay khóa AI của Neyuky.</p>
+        <a class="download" href="https://github.com/neyuky/yuky-releases/releases/download/v1.0.1/yuky-1.0.1-arm64.apk">Tải APK cho Android <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+        <p class="minimum">Android 8.0 trở lên · ARM64 · <a href="https://github.com/neyuky/yuky-releases/releases/tag/v1.0.1">Bản phát hành và SHA-256 ↗</a></p>
+      </div>
+      <div class="checkin">
+        <h3>Ca trực đầu tiên</h3>
+        <ol>
+          <li>Cài APK, mở yuky rồi vào <strong>Người dùng → Sửa ID</strong>. Đặt chính bạn làm chủ bot.</li>
+          <li>Trong <strong>Cài đặt → Khóa AI, máy chủ, model</strong>, nhập khóa của bạn. Thử <code>yuky hello</code> ở <strong>Bảng thử nghiệm</strong>.</li>
+          <li>Đọc <strong>Hướng dẫn</strong> trong app. Kiểm tra quyền và tính năng tự tải video trước khi kết nối tài khoản của bạn và bật bot.</li>
+        </ol>
+        <details>
+          <summary>Quyền truy cập và dữ liệu</summary>
+          <p>Chỉ dùng với sự đồng ý của nhóm. Tin nhắn và ảnh có thể được chuyển đến dịch vụ AI đã chọn. Tùy tính năng, ứng dụng có thể xin quyền đọc thông báo hoặc trợ năng. Chỉ cấp quyền bạn cần. Không chia sẻ cookie, khóa API hoặc bản sao dữ liệu ứng dụng.</p>
+        </details>
+      </div>
+      <p class="notice"><strong>Lưu ý trước khi kết nối Messenger.</strong> Tài khoản dùng cho bản cá nhân từng nhận cảnh báo. Tự động hóa có thể khiến tài khoản của bạn bị hạn chế. Bạn có thể thử lệnh trong app trước khi kết nối.</p>
+    </section>
+    <section class="about wrap" id="hoi-thoai" aria-labelledby="about-title">
+      <div>
+        <p class="label">Hồ sơ quản gia</p>
+        <h2 id="about-title">“Thưa ngài, <em>tôi nghe đây.”</em></h2>
+        <p>Mình viết yuky cho nhóm bạn trên Messenger. Chatbot này chạy trên chiếc Galaxy A52. Cả nhóm cứ tán gẫu, đến khi có người gọi tên thì quản gia mới lên tiếng.</p>
+        <p>Tính cách trong app có tên “Quản gia láo”. Dù đang châm chọc, yuky vẫn xưng “tôi”, gọi bạn là “ngài”. Không nói tục, không lôi gia đình hay ngoại hình ra đùa.</p>
+      </div>
+      <figure class="conversation">
+        <figcaption><span>Hội thoại minh họa</span><button id="replay" type="button" hidden><svg aria-hidden="true"><use href="#repeat"/></svg>Phát lại</button></figcaption>
+        <div class="dialogue">
+          <p class="ask"><code>yuky</code>, còn 10 phút nữa họp. Tôi kịp ngủ một giấc không?</p>
+          <div class="answer">
+            <img src="assets/yuky.webp" width="38" height="38" alt="yuky">
+            <p>Thưa ngài, kịp ạ. Vấn đề là ngài định dậy trước hay sau cuộc họp?</p>
+          </div>
+        </div>
+      </figure>
+
+    </section>
+    <section class="wrap section" id="tinh-nang">
+      <div class="book-title">
+        <div><p class="label">Sổ trực</p><h2>Nhóm gọi, yuky làm gì?</h2></div>
+        <div class="turns" hidden>
+          <button type="button" aria-label="Trang trước">←</button>
+          <output></output>
+          <button type="button" aria-label="Trang sau">→</button>
+        </div>
+      </div>
+      <div class="features">
+        <article>
+          <h3>Gọi tên trong nhóm</h3>
+          <p>Chèn <code>yuky</code> vào câu đang gõ hoặc mở đầu bằng <code>/ai</code> để hỏi trực tiếp.</p>
+          <samp>/ai tối nay ăn gì?</samp>
+        </article>
+        <article>
+          <h3>Đáp kiểu quản gia</h3>
+          <p>Ngài hơi trễ giờ? Quản gia có thể nhắc khéo bằng một câu thế này.</p>
+          <q>Thưa ngài, đồng hồ vẫn chạy đúng giờ. Tôi vừa kiểm tra.</q>
+        </article>
+        <article>
+          <h3>Tra cứu trên web</h3>
+          <p>Khi cần thông tin mới, yuky có thể tìm trên web rồi trả lời ngay trong nhóm.</p>
+          <samp>yuky tra cứu thời tiết Quy Nhơn</samp>
+        </article>
+        <article id="doc-anh">
+          <h3>Đọc ảnh trong đoạn chat</h3>
+          <p>Bấm “Trả lời” vào bức ảnh rồi gọi yuky để hỏi về chi tiết trong hình hoặc ý nghĩa của meme.</p>
+          <samp>yuky, ảnh này đùa gì thế?</samp>
+        </article>
+        <article>
+          <h3>Đọc thành tiếng</h3>
+          <p>Lệnh <code>voice</code> biến lời nhắn tiếng Việt thành tệp âm thanh để cả nhóm cùng nghe.</p>
+          <samp>yuky voice chào cả nhà</samp>
+        </article>
+        <article>
+          <h3>Hẹn giờ nhắc việc</h3>
+          <p>Đến giờ hẹn, yuky tự gửi lời nhắc vào nhóm. Ngài không cần gọi lần nữa.</p>
+          <samp>yuky nhắc tôi 10 phút nữa họp</samp>
+        </article>
+      </div>
+      <p class="note">Các câu trên là ví dụ minh họa. Trong app, chủ bot còn có thể bật tính năng tải video từ liên kết trong nhóm.</p>
+    </section>
+    <section class="process" id="cach-hoat-dong">
+      <div class="wrap section">
+        <p class="label">Cách hoạt động</p>
+        <h2>Từ một câu gọi đến một tin trả lời</h2>
+        <ol class="steps">
+          <li><h3>Gọi yuky</h3><p>Một người trong nhóm gõ <code>yuky</code> hoặc <code>/ai</code> kèm câu hỏi.</p></li>
+          <li><h3>Đọc ngữ cảnh</h3><p>App trên điện thoại nhận câu hỏi và xem tin nhắn đang được trả lời.</p></li>
+          <li><h3>Gọi AI</h3><p>yuky gửi yêu cầu đến dịch vụ AI phù hợp với câu hỏi hay ảnh đính kèm.</p></li>
+          <li><h3>Trả lời nhóm</h3><p>Mỗi câu trả lời gói trong một tin. Nhiều lượt đến cùng lúc thì gửi lần lượt.</p></li>
+        </ol>
+        <p class="note">Nếu cần thêm thời gian để tra cứu hoặc đọc ảnh, yuky có thể báo “Đợi chút…” trước khi gửi kết quả.</p>
+      </div>
+    </section>
+    <section class="wrap section" id="giao-dien">
+      <p class="label">Ảnh giao diện</p>
+      <h2>Bên trong chiếc Galaxy A52</h2>
+      <p class="lead">Ba ảnh từ bản cá nhân v1.0.0. Bản tải về v1.0.1 dùng hướng dẫn bằng chữ, không kèm video quay màn hình cá nhân.</p>
+      <div class="gallery">
+        <figure>
+          <a href="assets/tinh-nang.webp" aria-label="Phóng to ảnh Tính năng"><img src="assets/tinh-nang.webp" width="720" height="1100" alt="Các công tắc cho từng tính năng của yuky" loading="lazy"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <figcaption><h3>Tính năng</h3><p>Bật riêng từng việc, từ soi ảnh đến nhắc giờ.</p></figcaption>
+        </figure>
+        <figure>
+          <a href="assets/thu-nghiem.webp" aria-label="Phóng to ảnh Bảng thử nghiệm"><img src="assets/thu-nghiem.webp" width="720" height="1100" alt="Một câu chào của yuky trong Bảng thử nghiệm nội bộ" loading="lazy"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <figcaption><h3>Bảng thử nghiệm</h3><p>Thử lệnh ngay trong app mà không gửi tin vào nhóm.</p></figcaption>
+        </figure>
+        <figure>
+          <a href="assets/huong-dan.webp" aria-label="Phóng to ảnh Hướng dẫn sử dụng"><img src="assets/huong-dan.webp" width="720" height="1100" alt="Danh sách các mục hướng dẫn gọi bot, hẹn giờ và sử dụng lệnh chat" loading="lazy"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <figcaption><h3>Hướng dẫn sử dụng</h3><p>Tra cứu cách gọi bot, đọc ảnh và hẹn giờ.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap details" aria-labelledby="tech-title">
+      <div>
+        <span class="key" aria-hidden="true"></span><p class="label">Công nghệ</p>
+        <h2 id="tech-title">Một điện thoại, không cần máy chủ riêng</h2>
+      </div>
+      <dl>
+        <div><dt>Android</dt><dd>App viết bằng Kotlin và Jetpack Compose. Bản cá nhân chạy trên Galaxy A52. Bản tự cấu hình dùng điện thoại của bạn.</dd></div>
+        <div><dt>AI</dt><dd>Chat chữ dùng Groq với <code>openai/gpt-oss-120b</code>. Tính năng đọc ảnh dùng Gemini và Groq. Các dịch vụ này cần mạng.</dd></div>
+        <div><dt>Hạn mức</dt><dd>Khoảng <strong>40–45 lượt/ngày</strong> là ước tính ở bản cá nhân. Hạn mức thực tế tùy nhà cung cấp và khóa của bạn.</dd></div>
+      </dl>
+    </section>
+    <section class="wrap status" id="trang-thai">
+      <div>
+        <p class="label">Thư báo nghỉ · <code>v1.0.0</code></p>
+        <h2>Bot của Neyuky đang tạm nghỉ</h2>
+        <p>Bản cá nhân phát hành ngày <time datetime="2026-11-30">30/11/2026</time>. Sau khi tài khoản vận hành nhận cảnh báo, Neyuky đã tạm dừng bot.</p>
+        <p>Dự kiến tạm nghỉ đến khoảng <time datetime="2027-01-08">08/01/2027</time>. Ngày mở lại chưa được xác nhận.</p>
+      </div>
+      <div class="actions"><a class="button" href="../../index.html#contact">Liên hệ Neyuky <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="../../index.html#projects">Xem dự án khác</a></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div><strong>Neyuky</strong> <span>Developer • Designer • Editor</span></div>
+    <div class="social">
+      <a href="../../index.html">Portfolio</a>
+      <a href="https://github.com/neyuky">GitHub</a>
+      <a href="https://www.youtube.com/@nguyentohuynhvy">YouTube</a>
+      <a href="https://www.tiktok.com/@eyyakanguyen">TikTok</a>
+    </div>
+  </footer>
+  <a class="return" href="#dau" aria-label="Về quầy" hidden><svg aria-hidden="true"><use href="#arrow"/></svg><span>Về quầy</span></a>
+  <dialog id="sample" aria-labelledby="sample-title">
+    <form method="dialog"><button aria-label="Đóng hội thoại">×</button></form>
+    <div class="label">Hội thoại minh họa</div>
+    <h2 id="sample-title">Gọi yuky</h2>
+    <div class="dialogue" aria-live="polite">
+      <span class="snapshot" role="img" aria-label="Chú mèo đeo nơ đỏ đang đọc báo" hidden></span><p class="ask"></p>
+      <div class="answer">
+        <img src="assets/yuky.webp" width="38" height="38" alt="yuky">
+        <p></p>
+      </div>
+    </div>
+    <button class="another" type="button">Xem ví dụ khác <span aria-hidden="true">→</span></button>
+  </dialog>
+  <dialog id="viewer" aria-label="Ảnh giao diện phóng to">
+    <button type="button" aria-label="Đóng ảnh">×</button>
+    <img alt="">
+  </dialog>
+</body>
+</html>
