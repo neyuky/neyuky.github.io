@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <title>NeyKey — Tìm từ khóa YouTube đang lên cho kênh nhỏ</title>
+  <meta name="description" content="Tìm khoảng trống nội dung, xem điểm cơ hội và theo dõi từ khóa YouTube theo ngày. Tải NeyKey v1.2.0 miễn phí cho Windows.">
+  <link rel="canonical" href="https://neyukydey.cv/projects/neykey/">
+  <meta property="og:title" content="NeyKey — Tìm từ khóa YouTube đang lên cho kênh nhỏ">
+  <meta property="og:image" content="https://neyukydey.cv/projects/neykey/assets/library.webp">
+  <link rel="icon" href="assets/neykey.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="dau-trang">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.11-.75.41-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.46-2.3 1.2-3.11-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.8 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.84 1.2 3.11 0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#dau-trang"><img src="assets/neykey.svg" width="40" height="38" alt="">NeyKey</a>
+      <nav id="menu" aria-label="Điều hướng chính">
+        <a href="#tinh-nang">Tính năng</a>
+        <a href="#cham-diem">Cách chấm điểm</a>
+        <a href="#giao-dien">Ảnh giao diện</a>
+        <a href="#tai-ve">Tải về</a>
+      </nav>
+      <a class="button primary small" href="https://github.com/neyuky/neykey/releases/download/v1.2.0/NeyKey-1.2.0.zip"><svg aria-hidden="true"><use href="#download"/></svg> Tải NeyKey</a>
+      <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="grid-bg"></div>
+      <svg class="trend" viewBox="0 0 1500 300" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ink">
+            <stop stop-color="#734fff" stop-opacity=".25"/>
+            <stop offset=".37" stop-color="#985aff"/>
+            <stop offset=".68" stop-color="#595dff"/>
+            <stop offset="1" stop-color="#36adff"/>
+          </linearGradient>
+          <linearGradient id="fade" x2="0" y2="1"><stop stop-color="white"/><stop offset="1"/></linearGradient>
+          <mask id="fall"><rect width="1500" height="300" fill="url(#fade)"/></mask>
+          <path id="rise" d="M-10 226 60 212 112 224 195 194 240 199 302 179 364 190 425 164 512 183 600 137 654 152 706 140 783 167 858 124 918 146 1009 103 1091 124 1188 85 1246 96 1330 56 1380 73 1435 32 1510 5"/>
+        </defs>
+        <path d="M-10 226 60 212 112 224 195 194 240 199 302 179 364 190 425 164 512 183 600 137 654 152 706 140 783 167 858 124 918 146 1009 103 1091 124 1188 85 1246 96 1330 56 1380 73 1435 32 1510 5V300H-10Z" fill="url(#ink)" mask="url(#fall)" opacity=".28"/>
+        <use href="#rise" class="glow"/>
+        <use href="#rise" class="stroke"/>
+        <g fill="#e5dbff" stroke-width="3">
+          <circle cx="195" cy="194" r="4" stroke="#7c4dff"/>
+          <circle cx="425" cy="164" r="5" stroke="#965fff"/>
+          <circle cx="600" cy="137" r="5" stroke="#8e56ff"/>
+          <circle cx="858" cy="124" r="5" stroke="#685dff"/>
+          <circle cx="1091" cy="124" r="4" stroke="#516fff"/>
+          <circle cx="1330" cy="56" r="5" stroke="#448aff"/>
+          <circle cx="1435" cy="32" r="5" stroke="#36aaff"/>
+        </g>
+      </svg>
+      <div class="wrap intro">
+        <div class="pitch">
+          <div class="platform"><span>v1.2.0</span><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 3.5 8.5 2.5V9H1zm9-1.2L19 1v8h-9zM1 10.5h7.5v7L1 16.4zm9 0h9V19l-9-1.3z"/></svg>Windows 10 / 11</div>
+          <h1 id="title">Tìm từ khóa<br><em>YouTube đang lên</em><br>cho kênh nhỏ.</h1>
+          <p>NeyKey chấm điểm cơ hội từ 0 đến 100, giúp bạn chọn chủ đề có nhu cầu cao nhưng ít cạnh tranh.</p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/neyuky/neykey/releases/download/v1.2.0/NeyKey-1.2.0.zip"><svg aria-hidden="true"><use href="#download"/></svg> Tải v1.2.0</a>
+            <a class="button" href="https://github.com/neyuky/neykey"><svg aria-hidden="true"><use href="#github"/></svg> Xem GitHub</a>
+          </div>
+        </div>
+        <figure class="preview">
+          <a class="shot" href="assets/library.webp" aria-label="Phóng to ảnh Bộ từ khóa">
+            <img src="assets/library.webp" alt="Bộ từ khóa minecraft và biểu đồ Google Trends trong NeyKey" width="1700" height="1000" fetchpriority="high">
+            <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <figcaption>Bộ từ khóa · Ảnh chụp khi chưa nhập API key</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap problems">
+      <h2>Kênh nhỏ nên làm video về chủ đề gì?</h2>
+      <div class="questions">
+        <article>
+          <svg viewBox="0 0 56 36" aria-hidden="true"><path d="M2 29 14 18l9 5L36 9l6 5L53 3M44 3h9v9"/></svg>
+          <h3>Xu hướng đã qua đỉnh?</h3>
+          <p>Một ngày tăng vọt dễ gây nhầm. So sánh 7 ngày gần nhất với cả tháng để xem đà tăng có bền.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 56 36" aria-hidden="true"><path d="M3 32V18h8v14M17 32V5h8v27M31 32v-9h8v9M45 32V10h8v22"/></svg>
+          <h3>Còn chỗ cho kênh nhỏ?</h3>
+          <p>Một từ khóa có nhiều người tìm vẫn có thể khó cạnh tranh nếu các kênh lớn đã chiếm hết top 10.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 56 36" aria-hidden="true"><path d="M3 7h49M3 18h36M3 29h22M36 3l6 4-6 4M21 14l6 4-6 4M10 25l6 4-6 4"/></svg>
+          <h3>Cần cả bộ công cụ SEO?</h3>
+          <p>Nếu chỉ dùng vidIQ để chọn từ khóa, bạn có thể bắt đầu miễn phí với NeyKey và xem cách tính từng điểm.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="band" id="tinh-nang">
+      <div class="wrap block">
+        <p class="eyebrow">Tính năng</p>
+        <h2>Từ một từ khóa đến video tiếp theo</h2>
+        <p class="lead">Gõ một chủ đề trong Khám phá. NeyKey thử các chữ a–z và từ hỏi tiếng Việt trên YouTube Autocomplete, rồi tìm truy vấn tăng nhanh và Breakout trên Google Trends.</p>
+        <div class="features">
+          <article><h3>Tìm content gap</h3><p>NeyKey dùng YouTube Data API v3 để so sánh 10 video đứng đầu và tìm chủ đề có nhu cầu cao mà ít kênh khai thác.</p></article>
+          <article><h3>Điểm NeyKey từ 0 đến 100</h3><p>Xem từng thành phần, nguồn và ngày lấy dữ liệu. Từ 60 điểm, NeyKey xếp từ khóa vào nhóm “Đáng làm”.</p></article>
+          <article><h3>Theo dõi mỗi ngày</h3><p>Cập nhật từ khóa khi mở app hoặc bật lịch chạy nền để biết lúc xu hướng đổi chiều hay có đối thủ mới vào top 10.</p></article>
+          <article><h3>Hồ sơ riêng cho từng kênh</h3><p>Mỗi profile có ngôn ngữ, quốc gia và thư viện riêng. Tab Kênh hỗ trợ kết nối YouTube Analytics chỉ đọc.</p></article>
+          <article><h3>Kiểm chứng sau 7 và 30 ngày</h3><p>Đánh dấu từ khóa đã làm video để xem lượt xem thực tế bên cạnh dự báo ban đầu.</p></article>
+          <article><h3>API key và quota</h3><p>Windows DPAPI mã hóa key trên máy. Mục Cài đặt cho biết quota ước tính còn lại.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block" id="cham-diem">
+      <p class="eyebrow">Cách chấm điểm</p>
+      <h2>Điểm NeyKey được tính thế nào?</h2>
+      <p class="lead">Chọn một từ khóa mẫu rồi kéo từng thanh từ 0 đến 100. Mỗi thành phần đóng góp tối đa 40, 30, 20 hoặc 10 điểm theo thứ tự bên dưới.</p>
+      <div class="lab">
+        <div class="samples">
+          <h3>Từ khóa <small>Số liệu mẫu</small></h3>
+          <div class="filters" role="group" aria-label="Lọc từ khóa mẫu">
+            <button aria-pressed="true" data-filter="all">Tất cả</button>
+            <button aria-pressed="false" data-filter="score">≥ 60 điểm</button>
+            <button aria-pressed="false" data-filter="gap">Content gap</button>
+          </div>
+          <div id="keywords"></div>
+          <p class="fine" id="filter-note"></p>
+        </div>
+        <div class="calculator">
+          <div class="result">
+            <div><h3 id="keyword"></h3><span id="verdict"></span></div>
+            <output id="score" aria-live="polite"></output>
+          </div>
+          <div class="axis"><div></div></div>
+          <label class="metric">
+            <span>Demand <b>× 40%</b></span><output></output>
+            <input type="range" min="0" max="100" data-weight="40" aria-label="Demand">
+            <small>Nhu cầu trong 7 ngày so với nền 90 ngày</small>
+          </label>
+          <label class="metric">
+            <span>Momentum <b>× 30%</b></span><output></output>
+            <input type="range" min="0" max="100" data-weight="30" aria-label="Momentum">
+            <small>Đà tăng trong 7 ngày so với 30 ngày</small>
+          </label>
+          <label class="metric">
+            <span>Dễ chen <b>× 20%</b></span><output></output>
+            <input type="range" min="0" max="100" data-weight="20" aria-label="Dễ chen">
+            <small>Lượt xem, quy mô kênh và video mới trong top 10</small>
+          </label>
+          <label class="metric">
+            <span>Độ mới <b>× 10%</b></span><output></output>
+            <input type="range" min="0" max="100" data-weight="10" aria-label="Độ mới">
+            <small>Lượt xem mỗi giờ và tỷ lệ video mới</small>
+          </label>
+          <div class="math"><span id="formula"></span><button id="reset">Đặt lại</button></div>
+        </div>
+      </div>
+      <p class="fine">Trong app, dấu * cho biết điểm còn thiếu thành phần và tối đa là 59,9. Khi cả Trends và YouTube đều thiếu dữ liệu, NeyKey hiện “Không đủ dữ liệu”.</p>
+    </section>
+
+    <section class="band" id="giao-dien">
+      <div class="wrap block">
+        <p class="eyebrow">Ảnh giao diện</p>
+        <h2>NeyKey v1.2.0 trên Windows</h2>
+        <div class="gallery">
+          <figure>
+            <a class="shot" href="assets/welcome.webp" aria-label="Phóng to ảnh Thiết lập lần đầu">
+              <img src="assets/welcome.webp" alt="Thiết lập lần đầu" width="1700" height="1000" loading="lazy">
+              <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <figcaption><strong>Thiết lập lần đầu</strong>Tạo hồ sơ kênh và nhập API key hoặc chọn “Bỏ qua, làm sau”.</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/discover.webp" aria-label="Phóng to ảnh Khám phá từ khóa">
+              <img src="assets/discover.webp" alt="Khám phá từ khóa" width="1700" height="1000" loading="lazy">
+              <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <figcaption><strong>Khám phá từ khóa</strong>Kết quả tìm “minecraft” ở Việt Nam khi chưa nhập API key.</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/channel.webp" aria-label="Phóng to ảnh Kênh của bạn">
+              <img src="assets/channel.webp" alt="Kênh của bạn" width="1700" height="1000" loading="lazy">
+              <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <figcaption><strong>Kênh của bạn</strong>Nơi đồng bộ kênh và mở YouTube Analytics. Ảnh chụp trước khi đăng nhập.</figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="assets/settings.webp" aria-label="Phóng to ảnh Cài đặt">
+              <img src="assets/settings.webp" alt="Cài đặt" width="1700" height="1000" loading="lazy">
+              <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+            <figcaption><strong>Cài đặt</strong>Chọn giao diện, tạo profile và kiểm tra YouTube API key.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block limits">
+      <div>
+        <p class="eyebrow">Dữ liệu và giới hạn</p>
+        <h2>NeyKey không hứa số view.</h2>
+        <p>Google Trends đo mức quan tâm tương đối từ 0 đến 100. YouTube không công bố số lượt tìm mỗi tháng.</p>
+      </div>
+      <div class="notes">
+        <article><h3>Dự báo 30 ngày</h3><p>Xem hướng đi, khoảng dự báo và độ tin cậy. Spike là đợt tăng đột ngột, Đang leo là đà tăng kéo dài, còn Theo mùa là đỉnh lặp lại theo năm.</p></article>
+        <article><h3>Khi nguồn bị giới hạn</h3><p>App báo khi hết quota hoặc khi Trends trả lỗi 429. Bộ đếm của v1.2.0 ước tính 100 đơn vị mỗi lần gọi <code>search.list</code>. Google áp dụng <a href="https://developers.google.com/youtube/v3/determine_quota_cost">hạn mức riêng cho tìm kiếm</a>.</p></article>
+        <article><h3>Dữ liệu ở máy của bạn</h3><p>NeyKey gọi trực tiếp các nguồn dữ liệu và lưu lịch sử trong SQLite trên máy. Không có máy chủ NeyKey. <a href="https://neyukydey.cv/neykey/#privacy">Quyền riêng tư ↗</a></p></article>
+      </div>
+    </section>
+
+    <section class="band" id="tai-ve">
+      <div class="wrap block">
+        <div class="install">
+          <div>
+            <p class="eyebrow">Windows 10 / 11</p>
+            <h2>Tải NeyKey v1.2.0</h2>
+            <p>Miễn phí cho cá nhân · <a href="https://github.com/neyuky/neykey">Mã nguồn công khai trên GitHub ↗</a></p>
+            <div class="actions">
+              <a class="button primary" href="https://github.com/neyuky/neykey/releases/download/v1.2.0/NeyKey-1.2.0.zip"><svg aria-hidden="true"><use href="#download"/></svg> Tải NeyKey-1.2.0.zip</a>
+              <a href="https://github.com/neyuky/neykey/releases/tag/v1.2.0">Xem Release ↗</a>
+            </div>
+          </div>
+          <ol>
+            <li>Tải tệp ZIP từ GitHub Release.</li>
+            <li>Giải nén cả thư mục và chạy <code>NeyKey.exe</code>. SmartScreen có thể cảnh báo vì app chưa ký số.</li>
+            <li>Tạo profile rồi nhập YouTube Data API key để chấm đủ điểm. Bạn có thể bỏ qua và thêm key sau trong Cài đặt.</li>
+          </ol>
+        </div>
+        <div class="tech">
+          <span>Python</span><span>CustomTkinter</span><span>SQLite</span><span>PyInstaller</span>
+          <p>Chạy trên máy Core i3, RAM 8 GB. Bản Windows đã đóng gói sẵn Python.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div><a href="https://neyukydey.cv/">Neyuky</a> <span>Developer • Designer • Editor</span></div>
+    <nav aria-label="Liên kết tác giả">
+      <a href="https://github.com/neyuky">GitHub</a>
+      <a href="https://www.youtube.com/@nguyentohuynhvy">YouTube</a>
+      <a href="https://www.tiktok.com/@eyyakanguyen">TikTok</a>
+    </nav>
+  </footer>
+
+  <dialog aria-label="Ảnh giao diện phóng to">
+    <div class="viewer"><img alt=""></div>
+    <div class="controls">
+      <button id="previous" aria-label="Ảnh trước">←</button>
+      <span aria-live="polite"></span>
+      <button id="next" aria-label="Ảnh tiếp">→</button>
+      <button id="close" aria-label="Đóng">×</button>
+    </div>
+  </dialog>
+</body>
+</html>
