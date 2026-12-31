@@ -129,9 +129,14 @@
     <section class="wrap block" id="cham-diem">
       <p class="eyebrow">Cách chấm điểm</p>
       <h2>Điểm NeyKey được tính thế nào?</h2>
-      <p class="lead">Chọn một từ khóa mẫu rồi kéo từng thanh từ 0 đến 100. Mỗi thành phần đóng góp tối đa 40, 30, 20 hoặc 10 điểm theo thứ tự bên dưới.</p>
-      <div class="lab">
-        <div class="samples">
+      <p class="lead">Kéo các thanh để xem từng thành phần đóng góp bao nhiêu điểm. Thử ngắt Google Trends để xem vì sao có từ khóa từng được gợi ý nhầm.</p>
+      <div class="source-switch" id="thu-diem" role="group" aria-label="Mô phỏng dữ liệu đầu vào">
+        <button type="button" data-source="full" aria-pressed="true">Đủ dữ liệu</button>
+        <button type="button" data-source="partial" aria-pressed="false">Thiếu Trends</button>
+        <button type="button" data-source="none" aria-pressed="false">Mất cả hai</button>
+      </div>
+      <div class="lab" data-mode="full">
+        <div class="samples" id="sample-list">
           <h3>Từ khóa <small>Số liệu mẫu</small></h3>
           <div class="filters" role="group" aria-label="Lọc từ khóa mẫu">
             <button aria-pressed="true" data-filter="all">Tất cả</button>
@@ -140,6 +145,26 @@
           </div>
           <div id="keywords"></div>
           <p class="fine" id="filter-note"></p>
+        </div>
+        <div class="samples comparison" id="missing-trends" hidden>
+          <h3>Vì sao thiếu dữ liệu lại được gợi ý?</h3>
+          <p>Điểm Nhu cầu phụ thuộc vào Google Trends và chiếm 40%. Khi thiếu phần này, ba mục còn lại chỉ đóng góp tối đa 60 điểm.</p>
+          <div class="score-compare">
+            <div class="compare-label"><span>Cách cũ</span><b id="prior-score"></b></div>
+            <div class="score-rail" aria-hidden="true"><i id="prior-bar"></i></div>
+            <div class="compare-label"><span>Giữ nguyên trọng số</span><b id="fixed-score"></b></div>
+            <div class="score-rail" aria-hidden="true"><i id="fixed-bar"></i></div>
+            <div class="cutoff" aria-hidden="true">60 · Đáng làm</div>
+          </div>
+          <p id="comparison-note"></p>
+          <button class="limit-test" type="button" id="test-limit">Thử mức trần 59,9 <span aria-hidden="true">→</span></button>
+          <p class="fine">Số liệu minh họa. <a href="https://github.com/neyuky/neykey/blob/v1.2.0/docs/QC_REPORT.md?plain=1#L178-L184" target="_blank" rel="noopener noreferrer">Xem kết quả thử 25 từ khóa ↗</a></p>
+        </div>
+        <div class="samples comparison" id="missing-both" hidden>
+          <h3>Khi cả hai nguồn đều mất</h3>
+          <p>Không lấy được dữ liệu từ Google Trends lẫn YouTube, NeyKey để trống điểm.</p>
+          <p>Điểm 0 sẽ khiến người xem tưởng chủ đề này yếu. Thực tế, mình chưa có dữ liệu để kết luận.</p>
+          <button class="limit-test" type="button" id="restore-sources">Khôi phục dữ liệu <span aria-hidden="true">→</span></button>
         </div>
         <div class="calculator">
           <div class="result">
@@ -155,7 +180,7 @@
           <label class="metric">
             <span>Momentum <b>× 30%</b></span><output></output>
             <input type="range" min="0" max="100" data-weight="30" aria-label="Momentum">
-            <small>Đà tăng trong 7 ngày so với 30 ngày</small>
+            <small id="momentum-note">Đà tăng trong 7 ngày so với 30 ngày</small>
           </label>
           <label class="metric">
             <span>Dễ chen <b>× 20%</b></span><output></output>
