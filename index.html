@@ -225,23 +225,15 @@
             </div>
             <div class="volume" data-book="dahanh">
               <button type="button" aria-pressed="false" data-product="dahanh" aria-label="Dạ Hành" aria-controls="work-dahanh">
-                <span class="rack-logo"><svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">
-                  <g stroke="#cda470" stroke-width="1.8" fill="#211733">
-                    <rect x="11" y="11" width="34" height="47" rx="3" transform="rotate(-15 28 34)"/>
-                    <g transform="rotate(9 38 30)">
-                      <rect x="20" y="5" width="36" height="50" rx="3"/>
-                      <rect x="24" y="9" width="28" height="42" rx="2" stroke-width=".8"/>
-                      <path d="M41 17a12 12 0 1 0 8 17a10 10 0 0 1-8-17" fill="#ffe4ac" stroke="none"/>
-                      <path d="M45 18l1.6 5.4L51 25l-4.4 1.6L45 32l-1.6-5.4L39 25l4.4-1.6Z" fill="#fa9779" stroke="none"/>
-                    </g>
-                  </g>
-                </svg></span>
-                <span class="rack-copy"><b>Dạ Hành</b><small>Game thẻ bài</small></span>
+                <span class="rack-logo"><img src="assets/works/dahanh-icon.webp" alt="" width="96" height="96"></span>
+                <span class="rack-copy"><b>Dạ Hành</b><small>Roguelike thẻ bài</small></span>
+                <span class="rack-meta">Windows / Android</span>
               </button>
-              <div class="key-art key-d">
-                <span class="cover-name"><b>Dạ Hành</b><small>Đang phát triển</small></span>
-                <img src="assets/works/dahanh.svg" alt="Minh họa ba lá bài dưới trăng dành cho portfolio" loading="lazy">
-              </div>
+              <button class="key-art key-d" type="button" data-zoom="assets/works/dahanh-battle.webp" data-trailer="assets/works/dahanh-trailer.mp4" aria-label="Xem trailer Dạ Hành" aria-haspopup="dialog">
+                <img class="dahanh-cover" src="assets/works/dahanh-cover.webp" alt="" width="1200" height="540" loading="lazy">
+                <span class="dahanh-masthead"><img src="assets/works/dahanh-logo.svg" alt="Dạ Hành" width="640" height="240"></span>
+                <span class="dahanh-preview" aria-hidden="true">Xem trailer</span>
+              </button>
             </div>
           </div>
           <div class="rack-foot" aria-hidden="true">
@@ -287,11 +279,14 @@
           </article>
           <article id="work-dahanh" class="work-product" hidden>
             <div class="work-copy">
-              <p class="work-tools">Godot <i>/</i> GDScript</p>
-              <h3>Chuyện dân gian trên từng lá bài.</h3>
-              <p>Mình đưa yêu quái dân gian Việt Nam vào một game roguelike xây bộ bài. Mình thiết kế luật chơi, agent viết code. Còn mỗi lá bài nên mạnh đến đâu, mình đang điều chỉnh dần qua những ván chơi thử.</p>
+              <p class="work-tools">Godot 4.8 <i>/</i> GDScript</p>
+              <h3>Ba người, một lượt đánh.</h3>
+              <p>Dẫn ba nhân vật qua làng quê về đêm, nơi yêu quái trong truyện dân gian Việt Nam chờ trên đường. Mỗi người có bộ bài riêng và cả đội dùng chung năng lượng, nên thứ tự ra bài quyết định cách họ phối hợp.</p>
             </div>
-            <p class="work-status">Hình minh họa cho dự án đang phát triển.</p>
+            <div class="work-links">
+              <a class="action" href="https://neyuky.itch.io/da-hanh" target="_blank" rel="noopener noreferrer">Xem game trên itch.io <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="work-status">Tải miễn phí cho Windows và Android.</p>
           </article>
         </div>
       </div>
@@ -477,9 +472,18 @@
     </div>
 
     <dialog class="work-viewer" aria-labelledby="work-zoom-title">
-      <div class="dialog-head"><h3 id="work-zoom-title">Giao diện</h3><button class="work-close" type="button" aria-label="Đóng ảnh">×</button></div>
+      <div class="dialog-head">
+        <h3 id="work-zoom-title">Giao diện</h3>
+        <div class="preview-modes" role="group" aria-label="Xem trước Dạ Hành" hidden>
+          <button type="button" aria-pressed="true" aria-controls="game-trailer">Trailer</button>
+          <button type="button" aria-pressed="false" aria-controls="project-image">Ảnh trận</button>
+        </div>
+        <button class="work-close" type="button" aria-label="Đóng cửa sổ xem trước">×</button>
+      </div>
+      <video id="game-trailer" controls playsinline preload="none" aria-label="Trailer Dạ Hành" hidden></video>
+      <p class="trailer-error" role="status" hidden>Không phát được trailer. <a target="_blank" rel="noopener noreferrer">Mở video riêng ↗</a></p>
       <div class="photo-window" tabindex="0" role="region" aria-label="Ảnh dự án. Khi phóng to có thể kéo ảnh hoặc dùng các phím mũi tên.">
-        <img alt="" draggable="false">
+        <img id="project-image" alt="" draggable="false">
       </div>
       <div class="photo-tools">
         <div role="group" aria-label="Độ phóng đại">

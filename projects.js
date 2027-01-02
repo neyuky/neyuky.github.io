@@ -451,6 +451,40 @@
     scales.forEach(button => button.disabled = !photo.naturalWidth);
   }
   photo.addEventListener('load', updatePhotoSize);
+
+  const modes = find('.preview-modes');
+  const [trailerButton, imageButton] = modes.querySelectorAll('button');
+  const trailer = find('#game-trailer');
+  const trailerError = find('.trailer-error');
+  const photoTools = find('.photo-tools');
+
+  function showPreview(showTrailer) {
+    trailer.hidden = !showTrailer;
+    frame.hidden = photoTools.hidden = showTrailer;
+    trailerError.hidden = true;
+    if (modes.hidden) return;
+    mark([trailerButton, imageButton], showTrailer ? trailerButton : imageButton);
+    if (!showTrailer) {
+      trailer.pause();
+      return;
+    }
+    trailer.play().catch(error => {
+      if (error.name === 'NotAllowedError' || error.name === 'AbortError') return;
+      if (viewer.open && !trailer.hidden) trailerError.hidden = false;
+    });
+  }
+  trailerButton.addEventListener('click', () => showPreview(true));
+  imageButton.addEventListener('click', () => showPreview(false));
+  arrowKeys([trailerButton, imageButton]);
+  trailer.addEventListener('error', () => {
+    if (viewer.open && !trailer.hidden && trailer.error) trailerError.hidden = false;
+  });
+  viewer.addEventListener('close', () => {
+    if (viewer.open || !trailer.hasAttribute('src')) return;
+    trailer.pause();
+    trailer.removeAttribute('src');
+    trailer.load();
+  });
   all('[data-zoom]').forEach(button => button.addEventListener('click', () => {
     zoomPhoto(0);
     photo.src = button.dataset.zoom;
@@ -458,6 +492,14 @@
     updatePhotoSize();
     find('#work-zoom-title').textContent = photo.alt;
     find('.photo-original').href = photo.src;
+    modes.hidden = !button.dataset.trailer;
+    if (!modes.hidden) {
+      trailer.poster = 'assets/works/dahanh-poster.webp';
+      trailer.src = button.dataset.trailer;
+      trailerError.querySelector('a').href = trailer.src;
+      photo.alt = 'Trận đánh theo lượt trong Dạ Hành';
+    }
+    showPreview(!modes.hidden);
     showNotes(viewer);
   }));
   find('[data-proof]').addEventListener('click', () => showNotes(find('#work-proof')));
@@ -806,9 +848,14 @@
       syncAddress();
     }
   }
-  window.addEventListener('pagehide', () => { settleMotion(); player.pause() });
+  function pauseMedia() {
+    settleMotion();
+    player.pause();
+    trailer.pause();
+  }
+  window.addEventListener('pagehide', pauseMedia);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { settleMotion(); player.pause() }
+    if (document.hidden) pauseMedia();
   });
   motion.addEventListener('change',settleMotion);
   // The site owns the screen hash. Leave it intact and use query parameters
